@@ -143,7 +143,7 @@ function generateResponse(userText) {
 function streamMessage(text, bubbleElement) {
   bubbleElement.innerHTML = '';
   let index = 0;
-  
+
   // Clean markdown bold syntax simple parser
   const parts = text.split(/(\*\*.*?\*\*)/g);
   let currentPart = 0;
@@ -164,7 +164,7 @@ function streamMessage(text, bubbleElement) {
 
 function handleUserMessage(text) {
   if (!text.trim()) return;
-  
+
   appendMessage(text, 'user');
   chatInput.value = '';
 
@@ -216,7 +216,7 @@ const projectsData = [
     subtitle: "n8n, LLM APIs & Automation Workflow",
     description: "Built a conversational AI appointment-booking workflow using n8n, Telegram, and an LLM to collect and validate required user information. Implemented intent classification, conversational memory, structured JSON outputs, and conditional routing to handle incomplete and complete appointment requests. Integrated Google Calendar and Telegram APIs to automatically create appointments and send booking confirmations to users.",
     tags: ["n8n", "Telegram API", "LLM APIs", "Google Calendar", "JSON"],
-    live: "https://github.com/kumari01",
+    live: "https://www.linkedin.com/feed/update/urn:li:activity:7486261882618822656/",
     code: "https://github.com/kumari01"
   },
   {
@@ -224,7 +224,7 @@ const projectsData = [
     subtitle: "Machine Learning Diagnostic System",
     description: "A machine learning model developed to predict heart disease risks based on patient clinical indicators. Incorporates data preprocessing, exploratory data analysis, classification algorithms, and model evaluation metrics.",
     tags: ["Python", "Machine Learning", "Scikit-Learn", "Pandas", "Healthcare AI"],
-    live: "Coming Soon",
+    live: "https://heartdisease-prediction-frontend.onrender.com/",
     code: "https://github.com/kumari01/HeartDisease-prediction"
   },
   {
@@ -266,7 +266,7 @@ function switchProject(idx) {
     pNameEl.textContent = data.name;
     pSubtitleEl.textContent = data.subtitle;
     pDescriptionEl.textContent = data.description;
-    
+
     // Live link handling ("Coming Soon" or URL)
     const liveLabel = pLiveLinkEl.querySelector('.btn-label');
     if (!data.live || data.live === "Coming Soon" || data.live === "#") {
@@ -302,7 +302,7 @@ if (projectTabs.length > 0) {
       projectTabs.forEach(t => t.classList.remove('active'));
       // Add active class to clicked tab
       tab.classList.add('active');
-      
+
       // Switch project details
       const idx = parseInt(tab.getAttribute('data-project-idx'), 10);
       switchProject(idx);
@@ -361,10 +361,10 @@ function createSkillCard(skill) {
   card.className = 'skill-card';
   card.title = skill.name;
   card.setAttribute('aria-label', skill.name);
-  
+
   const iconSpan = document.createElement('span');
   iconSpan.className = 'skill-icon';
-  
+
   if (skill.customIcon && customIcons[skill.customIcon]) {
     iconSpan.innerHTML = customIcons[skill.customIcon];
   } else if (skill.devicon) {
@@ -378,10 +378,10 @@ function createSkillCard(skill) {
   } else {
     iconSpan.innerHTML = customIcons['development'];
   }
-  
+
   const label = document.createElement('span');
   label.textContent = skill.name;
-  
+
   card.appendChild(iconSpan);
   card.appendChild(label);
   return card;
@@ -393,29 +393,29 @@ let animFrameId = null;
 function initWavyTrack(containerId, skillsList, scrollDirection = 'left', phaseOffset = 0) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  
+
   container.innerHTML = '';
-  
+
   // Double the list initially to guarantee a seamless wrap-around loop on wide screens
   const doubledSkills = [...skillsList, ...skillsList];
-  
+
   // Create original cards
   const cards = doubledSkills.map(skill => createSkillCard(skill));
   cards.forEach(card => container.appendChild(card));
-  
+
   // Measure elements
   const cardGap = 28; // pixel spacing between cards
   let currentX = 0;
-  
+
   let cardsData = Array.from(container.children).map(el => {
     const width = el.offsetWidth || 160;
     const startX = currentX;
     currentX += width + cardGap;
     return { el, width, startX };
   });
-  
+
   let loopWidth = currentX;
-  
+
   // Clone cards further to cover viewport width with double safety margin
   const viewportWidth = window.innerWidth;
   while (loopWidth < viewportWidth + 1200) {
@@ -423,7 +423,7 @@ function initWavyTrack(containerId, skillsList, scrollDirection = 'left', phaseO
       const clone = createSkillCard(skill);
       container.appendChild(clone);
     });
-    
+
     // Recalculate
     currentX = 0;
     cardsData = Array.from(container.children).map(el => {
@@ -434,14 +434,14 @@ function initWavyTrack(containerId, skillsList, scrollDirection = 'left', phaseO
     });
     loopWidth = currentX;
   }
-  
+
   // Set wave properties
   const amplitude = 22; // wave amplitude in pixels
   const targetWavelength = 480; // pixels for one full sine wave cycle
   const wavesCount = Math.max(1, Math.round(loopWidth / targetWavelength));
   const wavelength = loopWidth / wavesCount;
   const frequency = (2 * Math.PI) / wavelength;
-  
+
   const trackState = {
     container,
     cards: cardsData,
@@ -456,7 +456,7 @@ function initWavyTrack(containerId, skillsList, scrollDirection = 'left', phaseO
     targetSpeed: 1.0,
     phaseOffset
   };
-  
+
   activeTracks.push(trackState);
 }
 
@@ -464,28 +464,28 @@ function updateWavyTickers() {
   activeTracks.forEach(track => {
     // Smooth speed change (lerp)
     track.currentSpeed += (track.targetSpeed - track.currentSpeed) * 0.08;
-    
+
     if (track.currentSpeed > 0.002) {
       track.scrollOffset += track.speed * track.currentSpeed * track.directionFactor;
     }
-    
+
     // Wrap scrollOffset
     track.scrollOffset = (track.scrollOffset % track.loopWidth + track.loopWidth) % track.loopWidth;
-    
+
     // Position cards
     track.cards.forEach(card => {
       // Wrap X coordinate within [-card.width, track.loopWidth - card.width]
       let x = card.startX - track.scrollOffset;
       x = ((x + card.width) % track.loopWidth + track.loopWidth) % track.loopWidth - card.width;
-      
+
       // Calculate Y coordinate based on screen horizontal position
       const centerPos = x + card.width / 2;
       const y = track.amplitude * Math.sin(centerPos * track.frequency + track.phaseOffset);
-      
+
       card.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     });
   });
-  
+
   animFrameId = requestAnimationFrame(updateWavyTickers);
 }
 
@@ -494,12 +494,12 @@ function startWavyTickers() {
   if (animFrameId) {
     cancelAnimationFrame(animFrameId);
   }
-  
+
   // Top row moves left, bottom row moves right
   // We offset phase by Math.PI to make waves move in mirror paths
   initWavyTrack('wavyTrackTop', topRowSkills, 'left', 0);
   initWavyTrack('wavyTrackBottom', bottomRowSkills, 'right', Math.PI);
-  
+
   // Bind hover listeners on the section to pause/resume
   const skillsSection = document.getElementById('skills');
   if (skillsSection) {
@@ -510,7 +510,7 @@ function startWavyTickers() {
       activeTracks.forEach(t => t.targetSpeed = 1.0);
     });
   }
-  
+
   updateWavyTickers();
 }
 
@@ -565,7 +565,7 @@ function initContactLogic() {
   const navContactBtn = document.getElementById('navContactBtn');
   const heroContactBtn = document.getElementById('heroContactBtn');
   const heroWorkBtn = document.getElementById('heroWorkBtn');
-  
+
   // Smooth scroll helper
   function scrollToContact(e) {
     if (e) e.preventDefault();
@@ -600,7 +600,7 @@ function initContactLogic() {
     });
     heroWorkBtn.dataset.bound = "true";
   }
-  
+
   // Bind form handlers
   bindContactForm();
 }
@@ -608,89 +608,146 @@ function initContactLogic() {
 function bindContactForm() {
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
-  
-  contactForm.addEventListener('submit', (e) => {
+
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+
     const formContainer = contactForm.closest('.form-container');
     if (!formContainer) return;
-    
-    const nameVal = document.getElementById('name') ? document.getElementById('name').value : '';
-    
-    // Maintain container height during transition to prevent page jumps
-    formContainer.style.minHeight = formContainer.offsetHeight + 'px';
-    
-    formContainer.innerHTML = `
-      <div class="form-success-card">
-        <div class="success-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </div>
-        <h3>Message Sent!</h3>
-        <p>Thank you, <strong>${nameVal}</strong>. Your message has been received successfully. I'll get back to you shortly.</p>
-        <button class="origin-btn cert-verify-btn" data-origin id="resetFormBtn">
-          <span class="origin-fill"></span>
-          <span class="origin-label">Send Another Message</span>
-        </button>
-      </div>
-    `;
-    
-    // Bind reset button logic
-    const resetBtn = document.getElementById('resetFormBtn');
-    if (resetBtn) {
-      bindOriginBtnHover(resetBtn);
-      
-      resetBtn.addEventListener('click', () => {
-        formContainer.style.minHeight = '';
-        formContainer.innerHTML = `
-          <form id="contactForm" class="contact-form">
-            <div class="form-group">
-              <label for="name" class="form-label">Full Name</label>
-              <div class="input-wrapper">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M18.311 16.406a9.64 9.64 0 0 0-4.748-4.158 5.938 5.938 0 1 0-7.125 0 9.64 9.64 0 0 0-4.749 4.158.937.937 0 1 0 1.623.938c1.416-2.447 3.916-3.906 6.688-3.906 2.773 0 5.273 1.46 6.689 3.906a.938.938 0 0 0 1.622-.938M5.938 7.5a4.063 4.063 0 1 1 8.125 0 4.063 4.063 0 0 1-8.125 0" fill="currentColor"/>
-                </svg>
-                <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required />
-              </div>
-            </div>
-            
-            <div class="form-group">
-              <label for="email" class="form-label">Email Address</label>
-              <div class="input-wrapper">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M17.5 3.438h-15a.937.937 0 0 0-.937.937V15a1.563 1.563 0 0 0 1.562 1.563h13.75A1.563 1.563 0 0 0 18.438 15V4.375a.94.94 0 0 0-.938-.937m-2.41 1.874L10 9.979 4.91 5.313zM3.438 14.688v-8.18l5.928 5.434a.937.937 0 0 0 1.268 0l5.929-5.435v8.182z" fill="currentColor"/>
-                </svg>
-                <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required />
-              </div>
-            </div>
-            
-            <div class="form-group">
-              <label for="message" class="form-label">Message</label>
-              <textarea id="message" name="message" rows="4" class="form-textarea" placeholder="Enter your message" required></textarea>
-            </div>
-            
-            <button type="submit" class="origin-btn form-submit-btn" data-origin>
-              <span class="origin-fill"></span>
-              <span class="origin-label">
-                Submit Form
-                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="m18.038 10.663-5.625 5.625a.94.94 0 0 1-1.328-1.328l4.024-4.023H3.625a.938.938 0 0 1 0-1.875h11.484l-4.022-4.025a.94.94 0 0 1 1.328-1.328l5.625 5.625a.935.935 0 0 1-.002 1.33" fill="currentColor"/>
-                </svg>
-              </span>
-            </button>
-          </form>
-        `;
-        
-        // Re-bind form submission handlers
-        bindContactForm();
-        
-        // Re-bind origin hover for new submit button
-        const newSubmitBtn = formContainer.querySelector('.form-submit-btn');
-        if (newSubmitBtn) {
-          bindOriginBtnHover(newSubmitBtn);
-        }
+
+    const nameEl = document.getElementById('name');
+    const emailEl = document.getElementById('email');
+    const messageEl = document.getElementById('message');
+    const submitBtn = contactForm.querySelector('.form-submit-btn');
+
+    const nameVal = nameEl ? nameEl.value.trim() : '';
+    const emailVal = emailEl ? emailEl.value.trim() : '';
+    const messageVal = messageEl ? messageEl.value.trim() : '';
+
+    if (!nameVal || !emailVal || !messageVal) {
+      alert('Please fill out all fields before submitting.');
+      return;
+    }
+
+    // Indicate loading status
+    const labelSpan = submitBtn ? submitBtn.querySelector('.origin-label') : null;
+    const originalLabelHtml = labelSpan ? labelSpan.innerHTML : 'Submit Form';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.75';
+      if (labelSpan) {
+        labelSpan.textContent = 'Sending email...';
+      }
+    }
+
+    try {
+      const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+        ? 'http://localhost:5000/api/send-email'
+        : '/api/send-email';
+
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          message: messageVal
+        })
       });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || result.details || 'Failed to send email message.');
+      }
+
+      // Maintain container height during transition to prevent page jumps
+      formContainer.style.minHeight = formContainer.offsetHeight + 'px';
+
+      formContainer.innerHTML = `
+        <div class="form-success-card">
+          <div class="success-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3>Message Sent!</h3>
+          <p>Thank you, <strong>${nameVal}</strong>. Your message has been sent to Kumari via Nodemailer. I'll get back to you shortly.</p>
+          <button class="origin-btn cert-verify-btn" data-origin id="resetFormBtn">
+            <span class="origin-fill"></span>
+            <span class="origin-label">Send Another Message</span>
+          </button>
+        </div>
+      `;
+
+      // Bind reset button logic
+      const resetBtn = document.getElementById('resetFormBtn');
+      if (resetBtn) {
+        bindOriginBtnHover(resetBtn);
+
+        resetBtn.addEventListener('click', () => {
+          formContainer.style.minHeight = '';
+          formContainer.innerHTML = `
+            <form id="contactForm" class="contact-form">
+              <div class="form-group">
+                <label for="name" class="form-label">Full Name</label>
+                <div class="input-wrapper">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.311 16.406a9.64 9.64 0 0 0-4.748-4.158 5.938 5.938 0 1 0-7.125 0 9.64 9.64 0 0 0-4.749 4.158.937.937 0 1 0 1.623.938c1.416-2.447 3.916-3.906 6.688-3.906 2.773 0 5.273 1.46 6.689 3.906a.938.938 0 0 0 1.622-.938M5.938 7.5a4.063 4.063 0 1 1 8.125 0 4.063 4.063 0 0 1-8.125 0" fill="currentColor"/>
+                  </svg>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-wrapper">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.5 3.438h-15a.937.937 0 0 0-.937.937V15a1.563 1.563 0 0 0 1.562 1.563h13.75A1.563 1.563 0 0 0 18.438 15V4.375a.94.94 0 0 0-.938-.937m-2.41 1.874L10 9.979 4.91 5.313zM3.438 14.688v-8.18l5.928 5.434a.937.937 0 0 0 1.268 0l5.929-5.435v8.182z" fill="currentColor"/>
+                  </svg>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" rows="4" class="form-textarea" placeholder="Enter your message" required></textarea>
+              </div>
+
+              <button type="submit" class="origin-btn form-submit-btn" data-origin>
+                <span class="origin-fill"></span>
+                <span class="origin-label">
+                  Submit Form
+                  <svg class="btn-arrow" width="16" height="16" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="m18.038 10.663-5.625 5.625a.94.94 0 0 1-1.328-1.328l4.024-4.023H3.625a.938.938 0 0 1 0-1.875h11.484l-4.022-4.025a.94.94 0 0 1 1.328-1.328l5.625 5.625a.935.935 0 0 1-.002 1.33" fill="currentColor"/>
+                  </svg>
+                </span>
+              </button>
+            </form>
+          `;
+
+          // Re-bind form submission handlers
+          bindContactForm();
+
+          // Re-bind origin hover for new submit button
+          const newSubmitBtn = formContainer.querySelector('.form-submit-btn');
+          if (newSubmitBtn) {
+            bindOriginBtnHover(newSubmitBtn);
+          }
+        });
+      }
+    } catch (err) {
+      console.error('Email sending error:', err);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        if (labelSpan) {
+          labelSpan.innerHTML = originalLabelHtml;
+        }
+      }
+      alert(`⚠️ Error: ${err.message || 'Could not connect to backend server. Make sure node server is running in backend folder.'}`);
     }
   });
 }
@@ -698,7 +755,7 @@ function bindContactForm() {
 function bindOriginBtnHover(btn) {
   const fill = btn.querySelector('.origin-fill');
   if (!fill) return;
-  
+
   function place(e) {
     const rect = btn.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height) * 2.6;
@@ -831,7 +888,7 @@ function initFooterQuotes() {
   if (!quoteEl) return;
 
   let index = 0;
-  
+
   // Set initial quote randomly
   index = Math.floor(Math.random() * footerQuotes.length);
   quoteEl.textContent = footerQuotes[index];
@@ -885,7 +942,7 @@ function initSmoothScrollAndReveal() {
         e.preventDefault();
         const targetId = this.getAttribute('href');
         if (targetId === '#') return;
-        
+
         const targetEl = document.querySelector(targetId);
         if (targetEl) {
           window.lenis.scrollTo(targetEl, {
